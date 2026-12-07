@@ -89,7 +89,7 @@ public class Explorer extends BaseServer {
         if (runjobInWroker && enablePgBus) {
             IPostgresClient.initPostgresConsumer(vertx, config, poolMode);
         }*/
-	    return IPostgresClient.create(vertx, config, false, poolMode).map(postgresClient -> {
+	    return IPostgresClient.create(vertx, config, false, poolMode).compose(postgresClient -> {
 
         //create es client
         final ElasticClientManager elasticClientManager;
