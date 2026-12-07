@@ -33,7 +33,10 @@ public class IngestJobWorker extends AbstractVerticle {
                                 log.error("Error when start IngestJobWorker", e);
                             }
                         }))
-                .onFailure(ex -> log.error("Error when start IngestJobWorker server super classes", ex));
+                .onFailure(ex -> {
+                    log.error("Error when start IngestJobWorker server super classes", ex);
+                    startPromise.tryFail(ex);
+                });
     }
 
     public void initIngestJobWorker(final Promise<Void> startPromise, final java.util.Map<String, Object> ingestJobMap) throws Exception {
