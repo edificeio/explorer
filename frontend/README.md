@@ -1,4 +1,4 @@
-# Open Digital Education Explorer
+# Edifice Explorer
 
 Explorer App
 
