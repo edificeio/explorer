@@ -149,6 +149,29 @@ publishNPM () {
   docker compose run -e NPM_TOKEN=$NPM_PUBLIC_TOKEN --rm -u "$USER_UID:$GROUP_GID" node sh -c "pnpm publish --no-git-checks --access public --tag $TAG_BRANCH"
 }
 
+# Second publication of the same build on Nexus, under the new @edifice.io name
+# (ENABLING-1454). Runs after publishNPM, which has already set the exact version
+# in package.json. The Jenkinsfile puts the Nexus .npmrc in place and copies the
+# nexus-rename.js managed file as nexus-rename.cjs; it rewrites the name and keeps
+# the original in package.json.npmjs. The @edifice.io peer dependencies keep their
+# names on Nexus: no alias needed.
+publishNexusNpm () {
+  echo "[publishNexusNpm] Publish package on Nexus..."
+  LOCAL_BRANCH=$(echo $GIT_BRANCH | sed -e "s|origin/||g")
+  if [ "$LOCAL_BRANCH" = "main" ]; then
+    TAG_BRANCH="latest"
+  else
+    TAG_BRANCH="$LOCAL_BRANCH"
+  fi
+
+  docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "node nexus-rename.cjs" || return 1
+  docker compose run -e NPM_TOKEN --rm -u "$USER_UID:$GROUP_GID" node sh -c "pnpm publish --no-git-checks --ignore-scripts --tag $TAG_BRANCH"
+  local status=$?
+  # Always give the workspace its npmjs package.json back
+  docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "node nexus-rename.cjs --restore"
+  return $status
+}
+
 publishMavenLocal (){
   mvn install:install-file \
     --batch-mode \
@@ -191,6 +214,9 @@ do
       ;;
     publishNPM)
       publishNPM
+      ;;
+    publishNexusNpm)
+      publishNexusNpm
       ;;
     *)
       echo "Invalid argument : $param"
