@@ -33,8 +33,10 @@ Add this piece of configuration for module infra :
 ### Build app
 
 ```sh
-gradle clean install
+./build.sh init clean install
 ```
+
+Le build Maven tourne dans Docker ; le front est dans `../frontend` (son propre `build.sh`).
 
 ## Procédures de tests
 
