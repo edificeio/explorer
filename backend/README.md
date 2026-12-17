@@ -2,33 +2,22 @@
 
 ## Installation
 
-### Containers
+### Prérequis
 
-Add this container to your springboard.
+Le springboard généré par `springboard-plugin` fournit déjà ce dont l'explorateur a besoin :
 
-```yaml
-  redis:
-    image: redis:5.0.3-alpine
-```
-
-### ENT conf
-
-Add this piece of configuration for module infra :
+- un conteneur `redis` (`redis:7.4.0-alpine`) et un conteneur `opensearch` (`docker-compose.yml`) ;
+- la configuration partagée `explorerConfig` (`ent-core.json.template`) :
 
 ```json
-{
-  "name": "org.entcore~infra~4.12-develop-pedago-SNAPSHOT",
-  ...
-  "config": {
-    ...
-    "explorerConfig": {
-      "enabled": true,
-      "postgres": false
-    }
-  }
+"explorerConfig": {
+  "enabled": true,
+  "postgres": false,
+  "redis": true
 }
 ```
 
+Sur un springboard plus ancien, ajouter ces deux éléments.
 
 ### Build app
 
@@ -38,16 +27,15 @@ Add this piece of configuration for module infra :
 
 Le build Maven tourne dans Docker ; le front est dans `../frontend` (son propre `build.sh`).
 
-## Procédures de tests
+## Réindexation
 
-- dev feat-explorer
-- scp preprod-na
-- redémarrer vertx
-- vide elastic et postgres avec les requêtes suivantes :
+Pour vider puis reconstruire l'index d'une application (ressources et dossiers), appeler sur l'ENT visé, avec un compte super-administrateur (`SuperAdminFilter`) :
+
 ```
-https://preprod-na.opendigitaleducation.com/explorer/reindex/exercizer/subject?include_folders=true&drop=true
-https://preprod-na.opendigitaleducation.com/explorer/reindex/blog/blog?include_folders=true&drop=true
+GET /explorer/reindex/<application>/<type>?include_folders=true&drop=true
 ```
+
+Par exemple `/explorer/reindex/exercizer/subject` ou `/explorer/reindex/blog/blog`.
 
 ## Hacks 
 - Pour augmenter la taille de la file Mongo :
