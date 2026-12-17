@@ -30,6 +30,6 @@ Command arguments :
 
 - `start`, the earliest date (inclusive) of the resources to reindex. The expected format is `yyyy-MM-dd`.
 - `auth`, the raw content of the `oneSessionId` cookie o the user to be used for this indexation operation.
-- `url`, root url of the platform (e.g. https://recette-ode1.opendigitaleducation.com/)
-- `step` (default 1), positive integer number of days to reindex at each iteration (i.e. the script will try to reindex resources n days by n days)
+- `url`, root url of the platform (e.g. https://ent.example.com/)
+- `step` (default 7), positive integer number of days to reindex at each iteration (i.e. the script will try to reindex resources n days by n days)
 - `apps` (optional), comma-separated list of apps to reindex. All apps will be reindexed if it is left blank. Example : `blog,exercizer`

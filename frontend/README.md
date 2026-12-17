@@ -42,8 +42,7 @@ Configure your paths `tsconfig.json`:
 
 ```bash
 "paths": {
-  "~/*": ["./src/*"],
-  "~app/*": ["./src/app/*"]
+  "~/*": ["src/*"]
 }
 ```
 
@@ -63,17 +62,9 @@ Format code
 pnpm format
 ```
 
-### Lighthouse
-
-> LHCI will check if your app respect at least 90% of these categories: performance, a11y, Best practices and seo
-
-```bash
-pnpm lighthouse
-```
-
 ### Pre-commit
 
-When committing your work, `pre-commit` will start `pnpm lint-staged`:
+When committing your work, the husky hook `frontend/.husky/pre-commit` runs `pnpm run pre-commit` (`lint-staged`) then `pnpm run build`:
 
 > lint-staged starts lint + prettier
 
@@ -83,7 +74,7 @@ pnpm pre-commit
 
 ## Build
 
-TypeScript check + Vite Build
+Vite build of the app, then of the library (`vite build && vite build --mode lib`, no TypeScript check)
 
 ```bash
 pnpm build

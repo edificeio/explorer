@@ -5,7 +5,7 @@ Ce script permet de réindexer les données de manière transparente en utilisan
 Une interface d'aide est dispo en lançant:
 
 ```shell
-./reindex --help
+./reindex-linux --help   (ou reindex-macos, reindex-win.exe, produits dans bin/ par build.sh)
 ```
 
 Pour build l'executable lancer le script ./build.sh
@@ -15,7 +15,7 @@ Pour build l'executable lancer le script ./build.sh
 Lors du premier lancement il faut éxecuter la commande suivante pour initialiser les alias (init-alias=true)
 
 ```shell
-./reindex --list-apps=all --git-branch=master --delete-old=true --init-alias=true
+./reindex --list-apps=all --git-branch=main --delete-old=true --init-alias=true
 ```
 
 Cette commande va :
@@ -33,7 +33,7 @@ Pour celà le programme va effectuer les opérations dans cet ordre:
 Lors des lancements suivants il faut lancer la commande (init-alias=false) pour mettre à jour l'index ainsi que l'alias
 
 ```shell
-./reindex --list-apps=all --git-branch=master --delete-old=true --init-alias=false
+./reindex --list-apps=all --git-branch=main --delete-old=true --init-alias=false
 ```
 
 Cette commande va créer de nouveau indexs "$PREFIX$APP${yyyyMMddhhmmss}" en se basant sur la dernière version du mapping et mettre à jour l'alias pour pointer sur le denrier index

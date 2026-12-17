@@ -5,7 +5,7 @@ Ce script permet de réindexer les indexs et mappings opensearch
 Une interface d'aide est dispo en lançant:
 
 ```shell
-./migrate --help
+./migrate-linux --help   (ou migrate-macos, migrate-win.exe, produits dans bin/ par build.sh)
 ```
 
 Pour build l'executable lancer le script ./build.sh
@@ -24,12 +24,12 @@ Prérequis: Il faut désactiver la création des indexs par vertx dans la config
 Pour créer les indexs il faut éxecuter la commande suivante
 
 ```shell
-./migrate --list-apps=all --git-branch=master
+./migrate --list-apps=all --git-branch=main
 ```
 
 Cette commande va pour chaque app de la liste $list-apps:
 - créer les indexs "$PREFIX$APP"
-- télécharger le mapping sur la branch $git-branch du répo explorer
+- télécharger le mapping sur la branch $git-branch du répo explorer (branche `main` ou `develop` ; il n'y a pas de branche `master`)
 - créer le mapping correspondant
 
 A la fin de l'execution, le shell va proposer de lancer l'URL suivante pour synchroniser l'index avec les données de l'ent:

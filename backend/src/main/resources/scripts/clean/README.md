@@ -6,7 +6,7 @@ Ces documents sont ensuite supprimés de l'index OpenSearch et de la base de don
 Une interface d'aide est dispo en lançant:
 
 ```shell
-./clean --help
+./clean-linux --help   (ou clean-macos, clean-win.exe, produits dans bin/ par build.sh)
 ```
 
 Pour build l'executable lancer le script ./build.sh
@@ -36,6 +36,7 @@ Vous pouvez également utiliser les options suivantes :
 --db-name, --db : Nom de la base de données (par défaut : ent)
 --collection-name, --cn : Nom de la collection ou table
 --delete, --del : Supprimer les données (par défaut : false)
+--app : Application ciblée (blog, exercizer ou mindmap)
 -h, --help : Affiche l’aide
 ```
 
