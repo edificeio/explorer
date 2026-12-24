@@ -149,11 +149,12 @@ publishNPM () {
   docker compose run -e NPM_TOKEN=$NPM_PUBLIC_TOKEN --rm -u "$USER_UID:$GROUP_GID" node sh -c "pnpm publish --no-git-checks --access public --tag $TAG_BRANCH"
 }
 
-# Second publication of the same build on Nexus, under the new @edifice.io name
-# (ENABLING-1454). Runs after publishNPM, which has already set the exact version
-# in package.json. The Jenkinsfile puts the Nexus .npmrc in place and copies the
-# nexus-rename.js managed file as nexus-rename.cjs; it rewrites the name and keeps
-# the original in package.json.npmjs. The @edifice.io peer dependencies keep their
+# Publication of the build on Nexus, under the new @edifice.io name
+# (ENABLING-1454). Sets the exact version in package.json itself, as publishNPM
+# does (same rule: main keeps its version, other branches get a timestamped
+# prerelease of the latest git tag). The Jenkinsfile puts the Nexus .npmrc in
+# place and copies the nexus-rename.js managed file as nexus-rename.cjs; it
+# rewrites the name and keeps the original in package.json.npmjs. The @edifice.io peer dependencies keep their
 # names on Nexus: no alias needed.
 publishNexusNpm () {
   echo "[publishNexusNpm] Publish package on Nexus..."
@@ -162,6 +163,12 @@ publishNexusNpm () {
     TAG_BRANCH="latest"
   else
     TAG_BRANCH="$LOCAL_BRANCH"
+    TIMESTAMP=$(date +%Y%m%d%H%M%S)
+    LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "1.0.0")
+    LATEST_TAG=${LATEST_TAG#v}
+    NEW_VERSION="$LATEST_TAG-$LOCAL_BRANCH.$TIMESTAMP"
+    echo "[publishNexusNpm] Update version with the exact version"
+    docker compose run -e NPM_TOKEN --rm -u "$USER_UID:$GROUP_GID" node sh -c "pnpm exec npm version $NEW_VERSION --no-git-tag-version" || return 1
   fi
 
   docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "node nexus-rename.cjs" || return 1
